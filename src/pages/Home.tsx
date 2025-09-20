@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Clock, DollarSign, Star, Users } from 'lucide-react';
 import { diamondPackages } from '../data/products';
@@ -29,7 +29,10 @@ const testimonials = [
 
 const Home: React.FC = () => {
   const packagesRef = useRef<HTMLDivElement | null>(null);
-  const [currentSlide, setCurrentSlide] = React.useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  
+  console.log('🏠 Componente Home renderizando, testimonials:', testimonials);
+  console.log('🎯 Slide atual:', currentSlide);
   // Substituir a URL da imagem dos cards de diamantes
   const diamondImage = "/assets/diamante.png";
   
@@ -43,8 +46,13 @@ const Home: React.FC = () => {
 
   // Auto-play do carrossel
   useEffect(() => {
+    console.log('🎠 Iniciando carrossel com', testimonials.length, 'feedbacks');
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+      setCurrentSlide((prev) => {
+        const next = prev === testimonials.length - 1 ? 0 : prev + 1;
+        console.log('🔄 Mudando para slide:', next + 1);
+        return next;
+      });
     }, 5000); // Muda a cada 5 segundos
 
     return () => clearInterval(interval);
@@ -153,11 +161,16 @@ const Home: React.FC = () => {
       </section>
 
       {/* Feedback dos clientes - Carrossel Animado */}
-      <section className="py-8 bg-gradient-to-br from-blue-50 to-purple-50 overflow-hidden">
+      <section className="py-8 bg-gradient-to-br from-blue-50 to-purple-50">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-center text-xl md:text-2xl font-bold text-gray-900 mb-8 tracking-tight" style={{ fontFamily: 'Montserrat, Arial, sans-serif' }}>
             Confira o feedback dos nossos clientes
           </h2>
+          
+          {/* Debug: Mostrar estado atual */}
+          <div className="text-center mb-4 text-sm text-gray-600">
+            Debug: Slide atual: {currentSlide + 1} de {testimonials.length}
+          </div>
           
           {/* Carrossel Container */}
           <div className="relative">
@@ -178,28 +191,19 @@ const Home: React.FC = () => {
             </div>
 
             {/* Container dos slides */}
-            <div className="relative h-[320px] md:h-[280px] overflow-hidden">
+            <div className="relative h-[320px] md:h-[280px]">
               {testimonials.map((testimonial, index) => (
                 <div
                   key={index}
-                  className={`absolute inset-0 transition-all duration-700 ease-in-out transform ${
+                  className={`absolute inset-0 transition-all duration-700 ease-in-out ${
                     index === currentSlide
-                      ? 'translate-x-0 opacity-100 scale-100'
-                      : index < currentSlide
-                      ? '-translate-x-full opacity-0 scale-95'
-                      : 'translate-x-full opacity-0 scale-95'
+                      ? 'opacity-100 z-10 visible'
+                      : 'opacity-0 z-0 invisible'
                   }`}
-                  style={{
-                    transform: index === currentSlide 
-                      ? 'translateX(0) scale(1)' 
-                      : index < currentSlide 
-                        ? 'translateX(-100%) scale(0.95)' 
-                        : 'translateX(100%) scale(0.95)'
-                  }}
                 >
                   <div className="flex justify-center">
                     <div className="max-w-xl mx-auto">
-                      <div className="relative bg-gradient-to-br from-white/95 to-blue-50/80 backdrop-blur rounded-3xl p-6 md:p-8 flex flex-col items-center shadow-2xl border border-gradient-to-r from-blue-200 to-purple-200 h-full group">
+                      <div className="relative bg-gradient-to-br from-white/95 to-blue-50/80 backdrop-blur rounded-3xl p-6 md:p-8 flex flex-col items-center shadow-2xl border-2 border-blue-500 h-full group">
 
                         
                         {/* Texto do feedback */}

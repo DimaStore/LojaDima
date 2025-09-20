@@ -114,7 +114,15 @@ const FAQ: React.FC = () => {
               >
                 Falar no WhatsApp
               </a>
-              <button className="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg hover:bg-blue-600 hover:text-white transition-colors font-semibold">
+              <button 
+                onClick={() => {
+                  const subject = encodeURIComponent('Dúvida sobre DimaStore - Preciso de Ajuda');
+                  const body = encodeURIComponent('Olá! Preciso de ajuda com a DimaStore.\n\nPor favor, me ajudem com a seguinte questão:\n\n\n\nObrigado!');
+                  const mailtoLink = `mailto:diimastore0@gmail.com?subject=${subject}&body=${body}`;
+                  window.open(mailtoLink);
+                }}
+                className="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg hover:bg-blue-600 hover:text-white transition-colors font-semibold hover:scale-105 transition-all duration-200"
+              >
                 Enviar Email
               </button>
             </div>
